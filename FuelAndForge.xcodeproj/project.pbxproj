@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		5E29330130D73A4800124696 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5E29322730D73A4000124696 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5E29322E30D73A4000124696;
+			remoteInfo = FuelAndForge;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		5E29322F30D73A4000124696 /* FuelAndForge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FuelAndForge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5E29330230D73A4800124696 /* FuelAndForgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FuelAndForgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = FuelAndForge;
 			sourceTree = "<group>";
 		};
+		5E29330330D73A4800124696 /* FuelAndForgeTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FuelAndForgeTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		5E29322C30D73A4000124696 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E29330430D73A4800124696 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				5E29323130D73A4000124696 /* FuelAndForge */,
+				5E29330330D73A4800124696 /* FuelAndForgeTests */,
 				5E29323030D73A4000124696 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				5E29322F30D73A4000124696 /* FuelAndForge.app */,
+				5E29330230D73A4800124696 /* FuelAndForgeTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = 5E29322F30D73A4000124696 /* FuelAndForge.app */;
 			productType = "com.apple.product-type.application";
 		};
+		5E29330530D73A4800124696 /* FuelAndForgeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E29330A30D73A4800124696 /* Build configuration list for PBXNativeTarget "FuelAndForgeTests" */;
+			buildPhases = (
+				5E29330630D73A4800124696 /* Sources */,
+				5E29330430D73A4800124696 /* Frameworks */,
+				5E29330730D73A4800124696 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5E29330830D73A4800124696 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5E29330330D73A4800124696 /* FuelAndForgeTests */,
+			);
+			name = FuelAndForgeTests;
+			packageProductDependencies = (
+			);
+			productName = FuelAndForgeTests;
+			productReference = 5E29330230D73A4800124696 /* FuelAndForgeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					5E29322E30D73A4000124696 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					5E29330530D73A4800124696 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 5E29322E30D73A4000124696;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				5E29322E30D73A4000124696 /* FuelAndForge */,
+				5E29330530D73A4800124696 /* FuelAndForgeTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		5E29322D30D73A4000124696 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E29330730D73A4800124696 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5E29330630D73A4800124696 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5E29330830D73A4800124696 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5E29322E30D73A4000124696 /* FuelAndForge */;
+			targetProxy = 5E29330130D73A4800124696 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5E29323A30D73A4800124696 /* Debug */ = {
@@ -251,11 +326,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FuelAndForge/FuelAndForge.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = P95HMR6TJ3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Fuel & Forge uses the camera to scan food barcodes, photograph meals, and read Nutrition Facts labels.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Fuel & Forge reads your Apple Watch active burn, exercise minutes, workouts, and smart scale body composition to display activity context and compute your adaptive TDEE. Activity burn is never added to your calorie budget.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -283,11 +361,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = FuelAndForge/FuelAndForge.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = P95HMR6TJ3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Fuel & Forge uses the camera to scan food barcodes, photograph meals, and read Nutrition Facts labels.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Fuel & Forge reads your Apple Watch active burn, exercise minutes, workouts, and smart scale body composition to display activity context and compute your adaptive TDEE. Activity burn is never added to your calorie budget.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -310,6 +391,50 @@
 			};
 			name = Release;
 		};
+		5E29330B30D73A4800124696 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P95HMR6TJ3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zirkle.FuelAndForgeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FuelAndForge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FuelAndForge";
+			};
+			name = Debug;
+		};
+		5E29330C30D73A4800124696 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = P95HMR6TJ3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zirkle.FuelAndForgeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FuelAndForge.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FuelAndForge";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -327,6 +452,15 @@
 			buildConfigurations = (
 				5E29323D30D73A4800124696 /* Debug */,
 				5E29323E30D73A4800124696 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E29330A30D73A4800124696 /* Build configuration list for PBXNativeTarget "FuelAndForgeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E29330B30D73A4800124696 /* Debug */,
+				5E29330C30D73A4800124696 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

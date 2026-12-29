@@ -1,32 +1,75 @@
-//
-//  FuelAndForgeApp.swift
-//  FuelAndForge
-//
-//  Created by Ashley Zirkle on 12/19/26.
-//
-
-import SwiftUI
+import Foundation
 import SwiftData
+import SwiftUI
+import UIKit
 
 @main
 struct FuelAndForgeApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var healthKitManager = HealthKitManager()
+    @State private var selectedDayKey: String = DayKey.today()
+    @State private var lastKnownTodayKey: String = DayKey.today()
 
+    let sharedModelContainer: ModelContainer
+
+    init() {
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            let container = try FuelAndForgePersistence.makeModelContainer(inMemory: false)
+            _ = AppSettingsRepository.canonical(in: container.mainContext)
+            self.sharedModelContainer = container
         } catch {
-            fatalError("Could not create ModelContainer: \(error)")
+            fatalError("Could not initialize Fuel & Forge ModelContainer: \(error)")
         }
-    }()
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootTabView(
+                selectedDayKey: $selectedDayKey,
+                healthKitManager: healthKitManager
+            )
+            .task {
+                await healthKitManager.checkAuthorizationStatus()
+                await healthKitManager.refreshIfNeeded(
+                    force: true,
+                    modelContext: sharedModelContainer.mainContext
+                )
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                guard newPhase == .active else { return }
+                handleCalendarRolloverIfNeeded()
+                Task {
+                    await healthKitManager.refreshIfNeeded(
+                        force: false,
+                        modelContext: sharedModelContainer.mainContext
+                    )
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                handleCalendarRolloverIfNeeded(forceHealthKitSync: true)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                handleCalendarRolloverIfNeeded(forceHealthKitSync: true)
+            }
         }
         .modelContainer(sharedModelContainer)
+    }
+
+    private func handleCalendarRolloverIfNeeded(forceHealthKitSync: Bool = false) {
+        let currentToday = DayKey.today()
+        if currentToday != lastKnownTodayKey {
+            if selectedDayKey == lastKnownTodayKey {
+                selectedDayKey = currentToday
+            }
+            lastKnownTodayKey = currentToday
+            if forceHealthKitSync {
+                Task {
+                    await healthKitManager.refreshIfNeeded(
+                        force: true,
+                        modelContext: sharedModelContainer.mainContext
+                    )
+                }
+            }
+        }
     }
 }
